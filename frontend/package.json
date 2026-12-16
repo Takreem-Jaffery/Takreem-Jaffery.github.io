@@ -12,6 +12,8 @@
     "deploy": "gh-pages -d dist"
   },
   "dependencies": {
+    "@glassware/core": "^0.4.0",
+    "@glassware/sounds-glass": "^0.1.1",
     "three": "^0.160.1"
   },
   "devDependencies": {

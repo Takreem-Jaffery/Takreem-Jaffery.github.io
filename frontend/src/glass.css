@@ -1,0 +1,58 @@
+/* Everything Glassware-related lives here so it always loads together with glass.js */
+
+/* ---------- Glassware project card ---------- */
+html body .proj-wide{ grid-column:1 / -1; }
+.proj-wide .tl-list{ margin:14px 0 0; }
+.proj-wide code{ font-family:var(--font-body); font-size:.92em; padding:1px 6px; border-radius:6px; background:var(--surface); border:1px solid var(--line); }
+.foot-credit{ display:block; margin-top:6px; font-size:13px; opacity:.8; }
+.foot-credit a{ text-decoration:underline; text-underline-offset:2px; }
+
+/* ---------- Glass buttons: protect size/colour from the library's defaults ---------- */
+html body .icon-link.glass, html body .theme-toggle.glass, html body .nav-toggle.glass{
+  box-sizing:border-box; width:38px; height:38px; min-width:38px; padding:0; border:0; margin:0;
+  display:inline-flex; align-items:center; justify-content:center; cursor:pointer; flex:none;
+}
+html body .icon-link.glass svg, html body .theme-toggle.glass svg, html body .nav-toggle.glass svg{
+  width:17px; height:17px; flex:none; stroke:currentColor !important; fill:none;
+}
+html body .icon-link.glass svg *, html body .theme-toggle.glass svg *{ stroke:currentColor; }
+html body .theme-toggle.glass:hover{ border:0; }
+html body .icon-link.glass:hover{ border:0; }
+html body .clink.glass{
+  padding:14px 24px; font-family:var(--font-body); font-size:13.5px; gap:9px; border:0;
+  display:inline-flex; align-items:center;
+}
+html body .clink.glass:hover{ color:var(--glass-text-color); transform:translateY(-2px); }
+html body .glass:hover{ filter:brightness(1.05); }
+@media (min-width:1041px){ html body .nav-toggle.glass{ display:none; } }
+
+/* ---------- Contact panel: slow drifting colour behind the glass ---------- */
+html body .contact-panel{ background:var(--surface); isolation:isolate; }
+html body .contact-panel > *{ position:relative; z-index:1; }
+html body .contact-panel::before, html body .contact-panel::after{
+  content:""; position:absolute; z-index:0; pointer-events:none; inset:-30%;
+  will-change:transform;
+}
+html body .contact-panel::before{
+  background:
+    radial-gradient(34% 30% at 22% 72%, var(--blob-a), transparent 70%),
+    radial-gradient(30% 28% at 70% 80%, var(--blob-b), transparent 70%);
+  animation:blobDriftA 26s ease-in-out infinite alternate;
+}
+html body .contact-panel::after{
+  background:
+    radial-gradient(28% 26% at 45% 66%, var(--blob-c), transparent 70%),
+    radial-gradient(26% 24% at 85% 58%, var(--blob-a), transparent 70%);
+  animation:blobDriftB 34s ease-in-out infinite alternate;
+}
+html[data-theme="light"] .contact-panel, html:not([data-theme]) .contact-panel{
+  --blob-a:rgba(214,150,70,.55); --blob-b:rgba(90,150,190,.45); --blob-c:rgba(200,110,120,.38);
+}
+html[data-theme="dark"] .contact-panel{
+  --blob-a:rgba(200,140,60,.34); --blob-b:rgba(70,130,190,.32); --blob-c:rgba(170,90,120,.26);
+}
+@keyframes blobDriftA{ from{ transform:translate3d(-6%,-3%,0) rotate(0deg) scale(1); } to{ transform:translate3d(7%,4%,0) rotate(8deg) scale(1.12); } }
+@keyframes blobDriftB{ from{ transform:translate3d(6%,3%,0) rotate(0deg) scale(1.08); } to{ transform:translate3d(-7%,-4%,0) rotate(-10deg) scale(.96); } }
+@media (prefers-reduced-motion:reduce){
+  html body .contact-panel::before, html body .contact-panel::after{ animation:none; }
+}
