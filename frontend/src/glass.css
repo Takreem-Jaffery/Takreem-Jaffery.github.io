@@ -56,3 +56,9 @@ html[data-theme="dark"] .contact-panel{
 @media (prefers-reduced-motion:reduce){
   html body .contact-panel::before, html body .contact-panel::after{ animation:none; }
 }
+
+/* ---------- Glassware screenshots (2 images: a static pair, not the drifting carousel) ---------- */
+.glass-shots{ display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:20px; }
+.glass-shots a{ display:block; }
+.glass-shots img{ width:100%; height:auto; border-radius:12px; border:1px solid var(--line); display:block; }
+@media (max-width:640px){ .glass-shots{ grid-template-columns:1fr; } }
